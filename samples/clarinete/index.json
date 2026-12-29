@@ -1,0 +1,18 @@
+{
+ "instrumento": "clarinete",
+ "fonte": "tonejs-instruments (Nicholaus Brosowsky) — gravações VSCO 2 Community Edition (Versilian Studios)",
+ "licenca": "CC-BY 3.0",
+ "notas": [
+  { "file": "D3.mp3", "name": "D3", "midi": 50 },
+  { "file": "F3.mp3", "name": "F3", "midi": 53 },
+  { "file": "As3.mp3", "name": "As3", "midi": 58 },
+  { "file": "D4.mp3", "name": "D4", "midi": 62 },
+  { "file": "F4.mp3", "name": "F4", "midi": 65 },
+  { "file": "As4.mp3", "name": "As4", "midi": 70 },
+  { "file": "D5.mp3", "name": "D5", "midi": 74 },
+  { "file": "F5.mp3", "name": "F5", "midi": 77 },
+  { "file": "As5.mp3", "name": "As5", "midi": 82 },
+  { "file": "D6.mp3", "name": "D6", "midi": 86 },
+  { "file": "Fs6.mp3", "name": "Fs6", "midi": 90 }
+ ]
+}
