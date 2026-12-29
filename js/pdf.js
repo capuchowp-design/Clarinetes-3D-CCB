@@ -2,8 +2,12 @@
    navegador, sem biblioteca externa: PDF vetorial A4, clave de Sol,
    armadura da parte transposta e DIAGRAMA DE DIGITAÇÃO sob cada nota
    (mesma tabela fingering() de js/music.js que anima o 3D), em preto e
-   branco e grande, pensado para o leigo VER quais chaves apertar:
-   chave/furo preto = apertado, branco = solto, com a leitura em palavras
+   branco e grande, pensado para o leigo VER quais chaves apertar.
+   O desenho é o da versão antiga (DigitaHinos Clarinete), copiado a
+   pedido de W como no sax: as chaves junto ao corpo, furos com aro,
+   alavancas e o grupo dos mindinhos embaixo — só que em preto e branco
+   no papel: preto = apertado, branco/cinza claro = solto, com a
+   leitura em palavras
    embaixo (mão esquerda / mão direita). Nome da nota e letra.
    Sem trava por enquanto — o Pro/preço ainda não foi aprovado.
    Limites honestos: notação simples (sem ligaduras de frase, hastes sem
@@ -78,7 +82,7 @@
     }
     if (cur.length) systems.push(cur);
 
-    const GAP = 7, STAFF = GAP * 4, SYS_H = 218;
+    const GAP = 7, STAFF = GAP * 4, SYS_H = 240;
     const pages = [[]]; let y = PH - 300;
     const newPage = () => { pages.push([]); y = PH - 64; };
 
@@ -116,32 +120,101 @@
         `${(x - rx * k).toFixed(1)} ${(yy - ry).toFixed(1)} ${(x - rx).toFixed(1)} ${(yy - ry * k).toFixed(1)} ${(x - rx).toFixed(1)} ${yy.toFixed(1)} c ` +
         (hollow ? '1.1 w S' : 'f'));
     }
-    /* Diagrama do clarinete, preto e branco e grande (40×92 pt na escala
-       1): corpo vertical, furos das duas mãos no centro, polegar e
-       registro à esquerda, Lá/Sol# à direita e chaves dos mindinhos em
-      baixo. Preto = apertado, branco = solto. Mesma tabela fingering()
-       que anima o 3D — nenhuma tabela paralela. */
-    const KEY_POS = {
-      oct: [-15, 10, 3.4], T: [-15, 22, 4.6], A: [15, 16, 4.2], Gs: [15, 27, 4.2],
-      L1: [0, 20, 5.6], L2: [0, 32, 5.6], L3: [0, 44, 5.2],
-      s4: [15, 38, 3.4], s3: [-15, 44, 3.6], s2: [-15, 54, 3.6], s1: [-15, 64, 3.8],
-      Cs: [15, 50, 4.0],
-      R1: [0, 58, 5.8], R2: [0, 70, 5.8], R3: [0, 82, 6.0],
-      lE: [-14, 78, 4.4], lF: [-14, 89, 4.4], rE: [14, 78, 4.4], rF: [14, 89, 4.4],
-      rFs: [14, 67, 3.8], rAb: [-14, 67, 3.8]
-    };
+    /* Diagrama da versão antiga (DigitaHinos Clarinete, peças CLAK),
+       replicado em preto e branco: fantasma do tubo atrás, registro e
+       polegar à esquerda no alto, Lá e Sol# à direita, furos com aro das
+       duas mãos no centro (esquerda em cima, direita embaixo), alavancas
+       de trinado/laterais no meio e o grupo dos mindinhos embaixo, com
+       as hastes longas descendo. Coordenadas e tamanhos são os do
+       desenho antigo (unidades do diagrama, eixo do tubo em x=107,
+       caixa x 48–160, y 2–456), escalados para ~110 pt de altura sob
+       cada nota. Preto = apertado; branco/cinza claro com contorno =
+       solto. As chaves vêm de fingering() (js/music.js), a mesma tabela
+       que anima o 3D — aqui só muda o desenho, via OLD_ID. */
+    const OLD_ID = { oct: 'reg', T: 'th', A: 'A', Gs: 'GS',
+      L1: 'L1', L2: 'L2', L3: 'L3', R1: 'R1', R2: 'R2', R3: 'R3',
+      Cs: 'LC', s1: 'T2', s2: 'RB', s3: 'T1', s4: 's4',
+      lE: 'lE', lF: 'lF', rE: 'P3', rF: 'P4', rFs: 'P1', rAb: 'P2' };
+    /* [id antigo, tipo ('r' = furo com aro, 'k' = chave/alavanca,
+       'd' = decoração), peças] — peças: ['e',cx,cy,rx,ry,rot] elipse,
+       ['p',[[x,y],...],largura] alavanca de pontas redondas. */
+    const OLD_KEYS = [
+      ['reg', 'k', [['p', [[64, 8], [63, 50]], 4], ['e', 63, 55, 8.5, 13, 0]]],
+      ['th', 'r', [['e', 63, 86, 10.5, 10.5, 0]]],
+      ['A', 'k', [['p', [[109, 10], [109, 62]], 3.6], ['e', 112, 70, 8.5, 13, 0]]],
+      ['GS', 'k', [['p', [[120, 8], [121, 40], [134, 58]], 5], ['e', 134, 83, 9.5, 17, .12]]],
+      /* Si (s4) do modelo novo, que o antigo não tinha: alavanca fina à
+         esquerda da chave de Lá, no mesmo estilo */
+      ['s4', 'k', [['p', [[90, 18], [90, 46]], 3.4], ['e', 90, 56, 6, 11, .08]]],
+      ['L1', 'r', [['e', 107, 100, 10.5, 10.5, 0]]],
+      ['L2', 'r', [['e', 107, 146, 10.5, 10.5, 0]]],
+      ['LB', 'k', [['p', [[101, 170], [121, 164], [135, 156]], 4.5], ['p', [[134, 141], [134, 157]], 3.6]]],
+      ['L3', 'r', [['e', 111, 185, 8.2, 8.2, 0]]],
+      ['LC', 'k', [['p', [[84, 174], [85, 194], [95, 207], [115, 211], [126, 205]], 5], ['e', 130, 202, 13, 9.5, .1]]],
+      ['x1', 'd', [['e', 67, 177, 4, 7, 0]]], ['x2', 'd', [['e', 68, 190, 4, 5.5, 0]]],
+      ['T1', 'k', [['e', 77, 207, 4.5, 6.5, 0]]], ['T2', 'k', [['e', 73, 224, 5, 8, .2]]],
+      ['RB', 'k', [['e', 140, 219, 13, 8, -.35]]],
+      ['S1', 'k', [['e', 128, 240, 9, 15, 0], ['p', [[128, 240], [128, 300], [126, 400]], 6.5]]],
+      ['S2', 'k', [['e', 142, 246, 6.5, 13, 0], ['p', [[141, 236], [140, 260], [136, 330], [133, 400]], 5]]],
+      ['R1', 'r', [['e', 107, 258, 10.5, 10.5, 0]]],
+      ['R2', 'r', [['e', 107, 298, 10.5, 10.5, 0]]],
+      ['RL', 'k', [['p', [[74, 311], [90, 316], [108, 320]], 4.5]]],
+      ['R3', 'r', [['e', 107, 337, 12, 12, 0]]],
+      /* mindinhos da mão esquerda (lE/lF) do modelo novo, espelhados ao
+         lado do grupo antigo, no mesmo estilo */
+      ['lE', 'k', [['e', 58, 366, 14, 8, -.15], ['p', [[64, 372], [64, 410]], 5]]],
+      ['lF', 'k', [['e', 60, 394, 14, 8, -.2], ['p', [[66, 400], [66, 438]], 5]]],
+      ['P1', 'k', [['e', 76, 361, 17, 9, .12]]],
+      ['P2', 'k', [['e', 100, 372, 20, 8.5, .16], ['p', [[122, 378], [122, 411]], 6]]],
+      ['P3', 'k', [['e', 80, 388, 22, 9, .2], ['p', [[105, 392], [105, 452]], 7]]],
+      ['P4', 'k', [['e', 97, 392, 20, 8.5, .25], ['p', [[112, 398], [113, 447]], 7]]]
+    ];
+    function ellipse(c, cx, cy, rx, ry, rot, fill) {
+      const k = 0.5523;
+      /* rot do desenho antigo é em eixo y para baixo; no PDF, inverte */
+      const a = -(rot || 0), ca = Math.cos(a), sa = Math.sin(a);
+      c.push(`q ${ca.toFixed(4)} ${sa.toFixed(4)} ${(-sa).toFixed(4)} ${ca.toFixed(4)} ` +
+        `${cx.toFixed(1)} ${cy.toFixed(1)} cm ` +
+        `${(-rx).toFixed(1)} 0 m ${(-rx).toFixed(1)} ${(ry * k).toFixed(1)} ${(-rx * k).toFixed(1)} ${ry.toFixed(1)} 0 ${ry.toFixed(1)} c ` +
+        `${(rx * k).toFixed(1)} ${ry.toFixed(1)} ${rx.toFixed(1)} ${(ry * k).toFixed(1)} ${rx.toFixed(1)} 0 c ` +
+        `${rx.toFixed(1)} ${(-ry * k).toFixed(1)} ${(rx * k).toFixed(1)} ${(-ry).toFixed(1)} 0 ${(-ry).toFixed(1)} c ` +
+        `${(-rx * k).toFixed(1)} ${(-ry).toFixed(1)} ${(-rx).toFixed(1)} ${(-ry * k).toFixed(1)} ${(-rx).toFixed(1)} 0 c ` +
+        (fill ? 'f Q' : 'S Q'));
+    }
     function diagram(c, px, top, pressed, sc) {
-      const half = 10 * sc, botY = top - 96 * sc;
-      c.push('0 0 0 RG 0.94 0.94 0.94 rg 0.8 w ' +
-        `${(px - half).toFixed(1)} ${botY.toFixed(1)} ${(2 * half).toFixed(1)} ${(96 * sc).toFixed(1)} re B`);
-      c.push('0 0 0 RG 0 0 0 rg');
-      line(c, px - half, top, px + half, top, 2.2 * sc);
-      line(c, px - half, top - 51 * sc, px + half, top - 51 * sc, 0.7 * sc);
-      for (const [id, [dx, dy, r]] of Object.entries(KEY_POS)) {
-        const cx = px + dx * sc, cy = top - dy * sc;
-        if (pressed.includes(id)) { c.push('0 0 0 rg'); circle(c, cx, cy, r * sc, true); }
-        else { c.push('1 1 1 rg'); circle(c, cx, cy, r * sc, true);
-               c.push(`0 0 0 RG ${(1.1 * sc).toFixed(2)} w`); circle(c, cx, cy, r * sc, false); }
+      const K = 0.242 * sc; /* 454 unidades antigas -> ~110 pt de altura */
+      const X = x => px + (x - 107) * K, Y = y => top - (y - 2) * K;
+      const on = new Set(pressed.map(id => OLD_ID[id] || id));
+      /* fantasma do tubo atrás das chaves, como no antigo */
+      c.push('0.89 0.89 0.89 rg ' +
+        `${X(90).toFixed(1)} ${Y(456).toFixed(1)} ${(34 * K).toFixed(1)} ${(454 * K).toFixed(1)} re f`);
+      const piece = (p, grow, col, strokeW) => {
+        if (p[0] === 'e') {
+          c.push(col + ' rg');
+          ellipse(c, X(p[1]), Y(p[2]), (p[3] + grow) * K, (p[4] + grow) * K, p[5], true);
+          if (strokeW) {
+            c.push(`0.25 0.25 0.25 RG ${strokeW.toFixed(2)} w`);
+            ellipse(c, X(p[1]), Y(p[2]), (p[3] + grow) * K, (p[4] + grow) * K, p[5], false);
+          }
+        } else {
+          c.push(col + ' RG 1 J 1 j ' +
+            Math.max(0.55, (p[2] + grow * 2) * K).toFixed(2) + ' w ' +
+            p[1].map((q, i) => X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1) + (i ? ' l' : ' m')).join(' ') + ' S');
+        }
+      };
+      /* soltas primeiro, apertadas por cima (como no antigo) */
+      const order = OLD_KEYS.slice().sort((a, b) => (on.has(a[0]) ? 1 : 0) - (on.has(b[0]) ? 1 : 0));
+      for (const [id, type, pieces] of order) {
+        const pressedKey = on.has(id);
+        if (type === 'd') { pieces.forEach(p => piece(p, 0, '0.87 0.87 0.87')); continue; }
+        if (type === 'r') { /* furo com aro: aro cinza, miolo preto/branco */
+          const p = pieces[0];
+          piece(p, 3.2, '0.87 0.89 0.90', 0.5);
+          piece(p, 0.2, pressedKey ? '0 0 0' : '1 1 1', 0.45);
+          continue;
+        }
+        pieces.forEach(p => piece(p, 1.1, pressedKey ? '0.13 0.13 0.13' : '0.44 0.44 0.44'));
+        pieces.forEach(p => piece(p, 0, pressedKey ? '0 0 0' : '0.91 0.93 0.94'));
       }
       c.push('0 0 0 RG 0 0 0 rg');
     }
@@ -156,14 +229,14 @@
         .map(id => ClarinetesMusic.KEY_LABEL[id]);
       const pinky = ['Cs', 's1', 's2', 's3', 's4', 'lE', 'lF', 'rE', 'rF', 'rFs', 'rAb']
         .filter(id => pressed.includes(id)).map(id => ClarinetesMusic.KEY_LABEL[id]);
-      text(c, 'esq: ' + (left.join('') || '-'), px, top - 107, 7.4, true, 'center');
-      text(c, 'dir: ' + (right.join('') || '-'), px, top - 117, 7.4, true, 'center');
-      if (pinky.length) text(c, pinky.join(' '), px, top - 127, 7.6, true, 'center');
+      text(c, 'esq: ' + (left.join('') || '-'), px, top - 121, 7.4, true, 'center');
+      text(c, 'dir: ' + (right.join('') || '-'), px, top - 131, 7.4, true, 'center');
+      if (pinky.length) text(c, pinky.join(' '), px, top - 141, 7.6, true, 'center');
       return pressed;
     }
 
     for (const sys of systems) {
-      if (y < 256) newPage(); /* letra do sistema acima do rodapé */
+      if (y < 280) newPage(); /* letra do sistema acima do rodapé */
       const c = pages[pages.length - 1];
       const bottom = y - STAFF - 22;
       const stepY = st => bottom + (st - baseStep) * GAP / 2;
@@ -210,8 +283,8 @@
           if ([0.75, 1.5, 3].some(d => Math.abs(n.beats - d) < 0.05))
             c.push(`${(px + 8.5).toFixed(1)} ${(py + 2).toFixed(1)} m ${(px + 10.2).toFixed(1)} ${(py + 2).toFixed(1)} l 1.7 w S`);
           fingering(c, px, bottom - 9, n);
-          text(c, noteName(n.w), px, bottom - 146, 8, true, 'center');
-          if (n.lyr) text(c, n.lyr, px, bottom - 158, 7.5, false, 'center');
+          text(c, noteName(n.w), px, bottom - 161, 8, true, 'center');
+          if (n.lyr) text(c, n.lyr, px, bottom - 173, 7.5, false, 'center');
         });
         x += mw;
         if (m.endBar) line(c, x, bottom, x, bottom + STAFF, 0.8);
@@ -227,14 +300,14 @@
        exemplo no mesmo desenho usado sob as notas */
     const lx = MX, ly = PH - 94;
     text(head, 'Como ler a digitação (embaixo de cada nota):', lx, ly, 11, true, 'left');
-    const exTop = ly - 14, exScale = 1.3;
+    const exTop = ly - 14, exScale = 1.25;
     diagram(head, lx + 34, exTop, ClarinetesMusic.fingering(60), exScale);
     diagram(head, lx + 104, exTop, ClarinetesMusic.fingering(67), exScale);
-    text(head, 'Dó (tudo apertado)', lx + 34, exTop - 96 * exScale - 12, 8, true, 'center');
-    text(head, 'Sol (tudo solto)', lx + 104, exTop - 96 * exScale - 12, 8, true, 'center');
+    text(head, 'Dó (P + esq. 123)', lx + 32, exTop - 110 * exScale - 12, 8, true, 'center');
+    text(head, 'Sol (tudo solto)', lx + 108, exTop - 110 * exScale - 12, 8, true, 'center');
     const tx = lx + 150;
     text(head, 'Preto = aperte. Branco = deixe solto.', tx, ly - 26, 9.5, true, 'left');
-    text(head, 'No centro ficam os furos dos dedos:', tx, ly - 42, 9.5, false, 'left');
+    text(head, 'Desenho das chaves da versão antiga:', tx, ly - 42, 9.5, false, 'left');
     text(head, 'mão esquerda em cima (1, 2, 3),', tx, ly - 56, 9.5, false, 'left');
     text(head, 'mão direita embaixo (1, 2, 3).', tx, ly - 70, 9.5, false, 'left');
     text(head, 'À esquerda, no alto: Reg (registro) e Pol (polegar).', tx, ly - 86, 9.5, false, 'left');

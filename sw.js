@@ -1,6 +1,6 @@
 /* Clarinetes 3D CCB — service worker. Ao publicar uma versão nova, mude CACHE_NAME.
    Os caches de hinos e sons baixados pelo usuário não são apagados. */
-const CACHE_NAME = 'clarinetes-3d-ccb-v1.0.3';
+const CACHE_NAME = 'clarinetes-3d-ccb-v1.0.4';
 const KEEP = [CACHE_NAME, 'clarinetes-3d-ccb-hinos', 'clarinetes-3d-ccb-sons'];
 const CORE = ['./', './index.html', './style.css', './manifest.json', './privacidade.html',
   './hinos/index.json', './samples/clarinete/index.json', './js/xml.js', './js/mxl.js', './js/music.js',
